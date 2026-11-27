@@ -3,60 +3,41 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState } from 'react';
 import { 
   MessageCircle, 
   TrendingUp, 
-  TrendingDown,
-  Award, 
   Sparkles, 
-  AlertTriangle, 
-  Users, 
-  Coins, 
   Clock, 
-  Menu, 
-  FileSpreadsheet, 
-  UserX, 
-  AlertOctagon, 
-  ChevronDown,
-  RotateCcw,
   User,
-  ClipboardList,
-  MapPin,
-  ShoppingBag,
-  Wrench,
+  Building2,
   CalendarDays,
   Rocket,
   ShieldCheck,
-  Play,
-  CheckCheck,
-  Mic,
-  Phone,
-  Video,
-  MoreVertical,
+  Target,
+  Bot,
+  Briefcase,
+  BarChart3,
+  Flame,
+  Handshake,
+  Workflow,
   Zap,
-  Brain,
-  X,
-  MessageSquare,
-  Layers,
-  Flame
+  LineChart
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Aurora } from './components/Aurora';
 import { MagicBento } from './components/MagicBento';
-import ScrollStack, { ScrollStackItem } from './components/ScrollStack';
 
 import { VideoEmbed } from './components/VideoEmbed';
 import { FAQ } from './components/FAQ';
 import AnimatedList from './components/AnimatedList';
-import { WhatsAppWidget } from './components/WhatsAppWidget';
-import { HanaAvatar, CerutiAvatar } from './components/HanaAvatar';
+import { WhatsAppWidget, WHATSAPP_SUPPORT_NUMBER } from './components/WhatsAppWidget';
+import { ComoFuncionaShowcase } from './components/ComoFuncionaShowcase';
 
 export default function App() {
   const navigate = useNavigate();
-  // Mobile menu toggle
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [planAudience, setPlanAudience] = useState<'professionals' | 'companies'>('professionals');
 
   return (
     <div className="bg-agro-deep text-gray-100 min-h-screen font-sans selection:bg-agro-green selection:text-agro-deep theme-natural-tones w-full overflow-x-clip relative" id="top_container">
@@ -68,13 +49,13 @@ export default function App() {
 
       {/* HEADER / NAVIGATION BAR */}
       <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/85 border-b border-neutral-200/50" id="nav_header">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <div className="flex items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-3">
+          <div className="flex items-center shrink-0">
             <img 
               id="header_logo"
               src="/LETRA ESCURA - FUNDO TRANS - HOR.png" 
               alt="Ceruti" 
-              className="h-11 md:h-12 w-auto object-contain" 
+              className="h-9 sm:h-11 md:h-12 w-auto object-contain" 
               referrerPolicy="no-referrer"
             />
           </div>
@@ -85,64 +66,19 @@ export default function App() {
             <a href="#depoimentos" className="hover:text-black transition-colors">Depoimentos</a>
           </nav>
 
-          <div className="hidden md:flex items-center">
+          <div className="flex items-center shrink-0">
             <a 
               href="#planos" 
-              className="bg-gradient-to-r from-[#004d1a] via-[#00a83e] to-[#00c853] hover:from-[#006020] hover:via-[#00b944] hover:to-[#05d95b] text-white font-extrabold text-xs tracking-wider uppercase px-5 py-2.5 rounded-lg transition-all duration-300 shadow-md shadow-emerald-950/20 hover:shadow-emerald-600/30 active:scale-98 border-b-2 border-[#003813]"
+              className="bg-gradient-to-r from-[#004d1a] via-[#00a83e] to-[#00c853] hover:from-[#006020] hover:via-[#00b944] hover:to-[#05d95b] text-white font-extrabold text-[11px] sm:text-xs tracking-wider uppercase px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-lg transition-all duration-300 shadow-md shadow-emerald-950/20 hover:shadow-emerald-600/30 active:scale-98 border-b-2 border-[#003813] whitespace-nowrap"
             >
               ASSINAR AGORA
             </a>
           </div>
-
-          {/* Mobile menu button */}
-          <button 
-            type="button" 
-            className="md:hidden text-neutral-650 hover:text-black p-2"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            <Menu className="w-6 h-6" />
-          </button>
         </div>
-
-        {/* Mobile menu panel */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div 
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden border-t border-neutral-100 bg-white/95 backdrop-blur-md px-4 py-6 space-y-4 shadow-lg"
-            >
-              <a 
-                href="#resultados" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-neutral-700 hover:text-[#00a83e] text-base py-1 font-medium"
-              >
-                Resultados práticos
-              </a>
-              <a 
-                href="#depoimentos" 
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-neutral-700 hover:text-[#00a83e] text-base py-1 font-medium"
-              >
-                Depoimentos
-              </a>
-              <div className="pt-4 border-t border-neutral-100">
-                <a 
-                  href="#planos"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full text-center bg-gradient-to-r from-[#004d1a] via-[#00a83e] to-[#00c853] text-white py-2.5 rounded-lg font-extrabold text-xs tracking-wider uppercase transition-all duration-300 shadow-md shadow-emerald-950/20 border-b-2 border-[#003813]"
-                >
-                  ASSINAR AGORA
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
 
       {/* HERO SECTION / VALUATION HOOK */}
-      <section className="relative pt-28 pb-14 md:pt-36 md:pb-24 overflow-hidden bg-[#FAF9F6]" id="hero_section">
+      <section className="relative pt-24 pb-12 md:pt-36 md:pb-24 overflow-hidden bg-[#FAF9F6]" id="hero_section">
         {/* Interactive Aurora background - positioned precisely at the superior edge, with a very slow, elegant flow and low opacity */}
         <div className="absolute inset-0 pointer-events-none z-0 opacity-40">
           <Aurora
@@ -162,10 +98,10 @@ export default function App() {
 
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-10 items-center">
             
             {/* Left Content Column */}
-            <div className="lg:col-span-6 flex flex-col items-start gap-y-3.5 sm:gap-y-4 lg:gap-y-5 text-left">
+            <div className="lg:col-span-6 xl:col-span-5 flex flex-col items-start gap-y-3.5 sm:gap-y-4 lg:gap-y-5 text-left">
 
               {/* Badge Tag: Exclusivo para quem vende no Agro */}
               <div className="order-1 inline-flex items-center gap-2 px-4 py-1.5 bg-[#eafdf0] border-2 border-[#00a83e]/30 rounded-full text-[#00a83e] font-black text-xs sm:text-sm tracking-wider uppercase shadow-sm">
@@ -177,10 +113,12 @@ export default function App() {
               </div>
 
               <h1 className="order-2 text-3xl sm:text-4xl lg:text-[44px] font-sans font-black text-neutral-900 leading-[1.2] sm:leading-[1.15] lg:leading-[1.1] tracking-tight sm:tracking-tighter lg:tracking-tighter pl-[1px]">
-                Agente Cerutti: <span className="text-[#00a83e]">Nunca</span> mais fique sem <span className="text-[#00a83e]">argumentos</span> diante das <span className="text-[#00a83e]">objeções</span> do produtor.
+                Venda até <span className="text-[#00a83e]">5x mais</span> com uma <span className="text-[#00a83e]">IA</span> que te treina e faz gestão da carteira de forma <span className="text-[#00a83e]">automatizada</span>
               </h1>
 
-
+              <p className="order-2 font-sans font-normal text-base sm:text-lg text-[#3A4338]/90 leading-relaxed max-w-xl pl-[1px]">
+                <strong className="font-bold text-neutral-900">Gestão inteligente</strong> da sua carteira de clientes, oportunidades e agenda. Você dá o comando por áudio ou texto no WhatsApp, <strong className="font-bold text-neutral-900">a IA executa</strong>.
+              </p>
 
               {/* Action Button CTA */}
               <div className="order-4 lg:order-3 pt-0.5">
@@ -196,388 +134,34 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Highlight Pillars (Clock, Bullseye, Increase Arrow) */}
-              <div className="order-3 lg:order-4 grid grid-cols-1 md:grid-cols-3 gap-4.5 pt-5 sm:pt-6 border-t border-neutral-200 text-left max-w-2xl mb-[2px] mr-0 w-full">
-                {/* Badge 1 */}
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 shrink-0 rounded-full bg-[#e8f5e9] border border-[#c8e6c9]/30 shadow-sm flex items-center justify-center">
-                    <Clock className="w-5 h-5 text-[#00a83e]" />
-                  </div>
-                  <h4 className="font-sans font-extrabold text-neutral-900 text-sm leading-tight">24h com você</h4>
-                </div>
-
-                {/* Badge 2 */}
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 shrink-0 rounded-full bg-[#e3f2fd] border border-[#bbdefb]/30 shadow-sm flex items-center justify-center">
-                    <svg className="w-5 h-5 text-[#0070f3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <circle cx="12" cy="12" r="10" />
-                      <circle cx="12" cy="12" r="6" />
-                      <circle cx="12" cy="12" r="2" />
-                    </svg>
-                  </div>
-                  <h4 className="font-sans font-extrabold text-neutral-900 text-sm leading-tight">Respostas práticas</h4>
-                </div>
-
-                {/* Badge 3 */}
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 shrink-0 rounded-full bg-[#e8f5e9] border border-[#c8e6c9]/30 shadow-sm flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-[#00a83e]" />
-                  </div>
-                  <h4 className="font-sans font-extrabold text-neutral-900 text-sm leading-tight">Mais resultados</h4>
-                </div>
+              {/* Mobile Mockup (replaces the 3 bullet points on mobile) */}
+              <div className="order-3 lg:hidden w-full max-w-[540px] mx-auto my-1 relative flex items-center justify-center select-none pointer-events-none">
+                <img
+                  src="/Cerutti_Mockup_Transparente_Verificado.png"
+                  alt="Agente Cerutti no WhatsApp integrado ao Dashboard, CRM inteligente, Agenda automatizada e Gestão de carteira"
+                  className="relative z-10 w-full h-auto object-contain"
+                  loading="eager"
+                  decoding="async"
+                />
+                <div className="absolute -bottom-2 w-[72%] h-5 bg-[#00a83e]/12 blur-xl rounded-full z-0 pointer-events-none" />
               </div>
 
             </div>
 
-            {/* Right Column: Premium 3D Phone Chassis with Popout Messages */}
-            <div className="lg:col-span-6 flex flex-col justify-center items-center relative">
-              
-              {/* Resizing / Scaling Container to fit beautifully on any screen size */}
-              <div className="relative w-full max-w-[440px] sm:max-w-[500px] h-[680px] flex items-center justify-center scale-[0.93] min-[380px]:scale-[0.97] min-[440px]:scale-[1.02] sm:scale-100 md:scale-[1.06] origin-center select-none pointer-events-none">
-                
-                {/* 3D Slanted/Rotated Container (Straightened & Centered as requested) */}
-                <div 
-                  style={{ 
-                    transform: 'perspective(1600px) rotateY(0deg) rotateX(0deg) rotateZ(0deg)', 
-                    transformStyle: 'preserve-3d' 
-                  }}
-                  className="relative w-full max-w-[315px] sm:max-w-[348px] h-[645px]"
-                >
-                             {/* 1. Glossy 3D Translucent WhatsApp Logo */}
-                  <div 
-                    style={{ transform: 'translateZ(90px)', transformStyle: 'preserve-3d' }}
-                    className="absolute -top-3 -right-6 sm:-right-10 w-22 h-22 sm:w-26 sm:h-26 z-30 pointer-events-none"
-                  >
-                    <motion.div
-                       animate={{ y: [0, -8, 0], rotate: [2, -2, 2] }}
-                       transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                       className="w-full h-full rounded-2xl bg-gradient-to-tr from-[#128c7e] via-[#25d366] to-[#4af48e] p-[2.5px] relative flex items-center justify-center overflow-hidden drop-shadow-[0_15px_30px_rgba(37,211,102,0.45)]"
-                    >
-                       <div className="absolute inset-0 bg-gradient-to-b from-white/25 to-transparent rounded-2xl z-10" />
-                       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.35),transparent)] rounded-2xl z-10" />
-                       <svg className="w-11 h-11 sm:w-13 sm:h-13 text-white fill-current relative z-20 drop-shadow-md" viewBox="0 0 24 24">
-                         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.993c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.454 5.709 1.455h.008c6.56 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                       </svg>
-                    </motion.div>
-                  </div>
- 
-                   {/* 2. Premium iPhone Metallic Chassis */}
-                   <div 
-                      style={{ transform: 'translateZ(10px)' }}
-                      className="absolute inset-0 bg-neutral-950 rounded-[52px] p-2.5 shadow-[0_28px_60px_-15px_rgba(0,0,0,0.5),_0_0_40px_rgba(37,211,102,0.12)] border-[5.5px] border-black ring-[1.5px] ring-neutral-900/80 flex flex-col"
-                    >
-                      {/* Physical buttons deco with high-end polished styling */}
-                      <div className="absolute left-[-5px] top-[105px] w-[5px] h-[35px] bg-gradient-to-r from-neutral-500 to-neutral-800 rounded-l shadow-sm border-r border-neutral-600" />
-                      <div className="absolute left-[-5px] top-[150px] w-[5px] h-[45px] bg-gradient-to-r from-neutral-500 to-neutral-800 rounded-l shadow-sm border-r border-neutral-600" />
-                      <div className="absolute left-[-5px] top-[205px] w-[5px] h-[45px] bg-gradient-to-r from-neutral-500 to-neutral-800 rounded-l shadow-sm border-r border-neutral-600" />
-                      <div className="absolute right-[-5px] top-[135px] w-[5px] h-[65px] bg-gradient-to-l from-neutral-500 to-neutral-800 rounded-r shadow-sm border-l border-neutral-600" />
- 
-                      {/* Dynamic Island / Notch עם Lens Highlight */}
-                      <div className="absolute left-1/2 -translate-x-1/2 top-4.5 w-26 h-5 bg-black rounded-full flex items-center justify-between px-3.5 z-30 shadow-[inset_0_1.5px_3px_rgba(255,255,255,0.15),_0_1.5px_1.5px_rgba(0,0,0,0.4)]">
-                        <div className="w-2.5 h-2.5 bg-[#080a15] rounded-full border border-neutral-900 flex items-center justify-center">
-                          <div className="w-1 h-1 bg-indigo-950/70 rounded-full opacity-70" />
-                        </div>
-                        <div className="w-3.5 h-1 bg-neutral-950 rounded-full" />
-                      </div>
- 
-                      {/* Screen Envelope */}
-                      <div className="relative w-full h-full overflow-hidden bg-[#e5ddd5] rounded-[42px] flex flex-col select-none border border-black/25 shadow-inner">
-                        
-                        {/* High-fidelity Glass Glare Reflection Overlay */}
-                        <div 
-                          className="absolute inset-0 pointer-events-none z-15 opacity-[0.22] mix-blend-overlay"
-                          style={{
-                            background: 'linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 28%, rgba(255,255,255,0) 29%, rgba(255,255,255,0) 100%)'
-                          }}
-                        />
-                        
-                        {/* Subtle inner bezel reflection highlight */}
-                        <div className="absolute inset-[0.5px] rounded-[42px] border border-white/5 pointer-events-none z-15" />
-
-                        {/* WhatsApp Wallpaper texture overlay */}
-                        <div 
-                          className="absolute inset-0 opacity-[0.24] pointer-events-none z-0"
-                          style={{ 
-                            backgroundImage: "url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png')",
-                            backgroundRepeat: 'repeat',
-                            backgroundSize: '110px',
-                          }}
-                        />
- 
-                        {/* Inner Status Bar */}
-                        <div className="relative z-10 w-full h-9 px-5 pt-3.5 flex justify-between items-center text-neutral-800 text-[10px] font-sans font-extrabold leading-none select-none">
-                          <span>11:30</span>
-                          <div className="flex items-center space-x-1.5 pt-0.5">
-                            {/* Network signals */}
-                            <svg className="w-3.5 h-3.5 fill-current text-neutral-800" viewBox="0 0 24 24">
-                              <path d="M2 22h3v-3H2v3zm4 0h3v-6H6v6zm4 0h3v-10h-3v10zm4 0h3v-15h-3v15zm4 0h3V2h-3v20z" />
-                            </svg>
-                            {/* Wave */}
-                            <svg className="w-3.5 h-3.5 stroke-current text-neutral-800 fill-none stroke-[2.5]" viewBox="0 0 24 24">
-                              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
-                              <path d="M8.53 16.1a6 6 0 0 1 6.95 0" />
-                            </svg>
-                            {/* Battery outline */}
-                            <div className="w-5 h-2.2 border-[1.2px] border-neutral-800 rounded-sm p-[1px] flex items-center">
-                              <div className="bg-[#00a83e] h-full w-[85%] rounded-[0.5px]" />
-                            </div>
-                          </div>
-                        </div>
- 
-                        {/* Inner WhatsApp Header */}
-                        <div className="relative z-10 bg-[#008069] px-3.5 py-2.5 flex items-center justify-between shadow-sm shrink-0 text-white">
-                          <div className="flex items-center space-x-2.5">
-                            <div className="relative">
-                              <div className="w-8.5 h-8.5 rounded-full overflow-hidden bg-white/10 flex items-center justify-center border border-white/20 shadow-sm">
-                                <CerutiAvatar className="w-full h-full" />
-                              </div>
-                              <span className="absolute bottom-0 right-0 w-2 h-2 bg-emerald-400 border border-[#008069] rounded-full animate-pulse" />
-                            </div>
-                            <div className="text-left font-sans">
-                              <h3 className="font-bold text-[14px] text-white force-white leading-tight">
-                                Agente Ceruti
-                              </h3>
-                              <p className="text-[10px] text-[#e2f0ee] force-white font-medium leading-none mt-1">online</p>
-                            </div>
-                          </div>
-                          <div className="flex items-center space-x-3 text-white/80 force-white">
-                            <Phone className="w-4 h-4 cursor-context-menu hover:text-white force-white" />
-                            <Video className="w-4 h-4 cursor-context-menu hover:text-white force-white" />
-                            <MoreVertical className="w-4 h-4 cursor-context-menu hover:text-white force-white" />
-                          </div>
-                        </div>
- 
-                        {/* Spacer for screen list (This portion is blurred out because active cards pop OUT above it) */}
-                        <div className="flex-1" />
- 
-                        {/* WhatsApp Styled Footer send-message control */}
-                        <div className="relative z-10 bg-[#fafafa]/90 backdrop-blur-sm p-3 flex items-center justify-between gap-2.5 border-t border-neutral-200/40 pb-5">
-                          <div className="bg-white border border-neutral-200 text-[10.5px] px-3.5 py-2 rounded-full flex-1 text-neutral-400 text-left shadow-inner truncate">
-                            Aguardando retorno prático...
-                          </div>
-                          <div className="w-7.5 h-7.5 rounded-full bg-[#00a83e] flex items-center justify-center text-white shadow-sm shrink-0">
-                            <svg className="w-3.5 h-3.5 rotate-[45deg]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                              <line x1="22" y1="2" x2="11" y2="13" />
-                              <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                            </svg>
-                          </div>
-                        </div>
-
-                      </div>
-                    </div>
-
-                                                            {/* 3. The 3D Popouts: 5 Gorgeous Speech Bubbles positioned in a dynamic flex layout inside the WhatsApp chat area */}
-                    <div 
-                      style={{ 
-                        transform: 'translateZ(115px)',
-                        transformStyle: 'preserve-3d'
-                      }}
-                      className="absolute top-[115px] bottom-[85px] left-[16px] right-[16px] flex flex-col justify-center gap-3 sm:gap-4 z-20 pointer-events-auto"
-                    >
-                      
-                      {/* Message 1: Usuário Audio 1 */}
-                      <div 
-                        style={{ transform: 'translateZ(25px) translateX(24px)', transformStyle: 'preserve-3d' }}
-                        className="self-end w-[85%] sm:w-[88%] max-w-[220px] sm:max-w-[245px] relative"
-                      >
-                        <motion.div 
-                          animate={{ y: [0, -3, 0] }}
-                          transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-                          className="bg-[#d9fdd3] text-neutral-850 p-1.5 px-2 rounded-2xl rounded-tr-none shadow-[0_18px_32px_rgba(37,211,102,0.18),_0_6px_12px_rgba(0,0,0,0.12)] border border-[#c1fca9] text-left relative"
-                        >
-                          {/* pointy right tail */}
-                          <div className="absolute top-0 right-[-6px] w-3 h-3 bg-[#d9fdd3] pointer-events-none" style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }} />
-                          
-                          <div className="flex items-center gap-1.5">
-                            {/* Avatar wrapper */}
-                            <div className="relative shrink-0">
-                              <div 
-                                className="w-7 h-7 rounded-full bg-neutral-200/80 border border-white/25 shadow-sm leading-none bg-cover" 
-                                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop')" }} 
-                              />
-                              <div className="absolute right-[-2px] bottom-[-2px] w-3 h-3 bg-emerald-500 rounded-full flex items-center justify-center border border-white shadow-xs">
-                                <Mic className="w-1.5 h-1.5 text-white animate-pulse" />
-                              </div>
-                            </div>
-   
-                            {/* Audio Player details */}
-                            <div className="flex-1 flex flex-col justify-between">
-                              <div className="flex items-center gap-1">
-                                {/* Play button */}
-                                <div className="w-5 h-5 rounded-full bg-neutral-800/5 hover:bg-neutral-800/10 flex items-center justify-center cursor-context-menu">
-                                  <Play className="w-2 h-2 text-neutral-700 fill-neutral-700 ml-0.5" />
-                                </div>
-                                
-                                {/* Waves */}
-                                <div className="flex-1 flex items-center justify-between h-4 px-0.5 pt-1 select-none">
-                                  {[5, 8, 14, 20, 16, 11, 6, 9, 13, 19, 16, 12, 7, 5, 10, 15, 18, 14, 9, 11, 16, 21, 19, 14, 9, 7, 11, 15, 13, 9, 6, 11, 7, 4].map((h, i) => (
-                                    <div 
-                                      key={i} 
-                                      className="w-[2px] rounded-full"
-                                      style={{ 
-                                        height: `${h * 0.7}px`,
-                                        backgroundColor: i < 13 ? '#34b7f1' : '#a1daaa' 
-                                      }} 
-                                    />
-                                  ))}
-                                </div>
-                              </div>
-                              
-                              {/* Time and checks */}
-                              <div className="flex justify-between items-center mt-0.5 text-[8px] text-[#667781] leading-none select-none">
-                                <span className="font-sans font-medium">0:18</span>
-                                <div className="flex items-center gap-0.5">
-                                  <span>11:30</span>
-                                  <CheckCheck className="w-2.5 h-2.5 text-[#34b7f1]" />
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </motion.div>
-                      </div>
-   
-                      {/* Message 2: Ceruti Response 1 */}
-                      <div 
-                        style={{ transform: 'translateZ(35px) translateX(-24px)', transformStyle: 'preserve-3d' }}
-                        className="self-start w-[85%] sm:w-[88%] max-w-[210px] sm:max-w-[235px] relative"
-                      >
-                        <motion.div 
-                          animate={{ y: [0, -3, 0] }}
-                          transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                          className="bg-white text-neutral-800 p-2 rounded-2xl rounded-tl-none shadow-[0_20px_35px_rgba(0,0,0,0.14),_0_6px_12px_rgba(0,0,0,0.11)] border border-neutral-100 text-left relative"
-                        >
-                          {/* pointy left tail */}
-                          <div className="absolute top-0 left-[-6px] w-3 h-3 bg-white pointer-events-none" style={{ clipPath: 'polygon(100% 0, 0 0, 100% 100%)' }} />
-                          
-                          <p className="font-sans font-medium text-[10.5px] sm:text-[11px] leading-snug text-neutral-900 pr-1">
-                            Opa, João. Prospecção realmente é complicado... vamos dar um jeito nisso.
-                          </p>
-                          
-                          <div className="text-[7.5px] text-[#667781] text-right mt-0.5 font-sans">
-                            11:31
-                          </div>
-                        </motion.div>
-                      </div>
-   
-                      {/* Message 3: Ceruti Response 2 */}
-                      <div 
-                        style={{ transform: 'translateZ(30px) translateX(-16px)', transformStyle: 'preserve-3d' }}
-                        className="self-start w-[85%] sm:w-[88%] max-w-[210px] sm:max-w-[235px] relative"
-                      >
-                        <motion.div 
-                          animate={{ y: [0, -3, 0] }}
-                          transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1.0 }}
-                          className="bg-white text-neutral-800 p-2 rounded-2xl rounded-tl-none shadow-[0_18px_32px_rgba(0,0,0,0.13),_0_6px_12px_rgba(0,0,0,0.11)] border border-neutral-100 text-left relative"
-                        >
-                          {/* pointy left tail */}
-                          <div className="absolute top-0 left-[-6px] w-3 h-3 bg-white pointer-events-none" style={{ clipPath: 'polygon(100% 0, 0 0, 100% 100%)' }} />
-                          
-                          <p className="font-sans font-medium text-[10.5px] sm:text-[11px] leading-snug text-neutral-900 pr-1">
-                            Vou te fazer 3 perguntas rápidas, somente para eu entender melhor o cenário
-                          </p>
-                          
-                          <div className="text-[7.5px] text-[#667781] text-right mt-0.5 font-sans">
-                            11:32
-                          </div>
-                        </motion.div>
-                      </div>
-   
-                      {/* Message 4: Ceruti Response 3 (Padronizada) */}
-                      <div 
-                        style={{ transform: 'translateZ(40px) translateX(-24px)', transformStyle: 'preserve-3d' }}
-                        className="self-start w-[85%] sm:w-[88%] max-w-[215px] sm:max-w-[240px] relative"
-                      >
-                        <motion.div 
-                          animate={{ y: [0, -3, 0] }}
-                          transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-                          className="bg-white text-neutral-800 p-2 rounded-2xl rounded-tl-none shadow-[0_22px_38px_rgba(0,0,0,0.16),_0_8px_16px_rgba(0,0,0,0.13)] border border-neutral-100 text-left relative"
-                        >
-                          {/* pointy left tail */}
-                          <div className="absolute top-0 left-[-6px] w-3 h-3 bg-white pointer-events-none" style={{ clipPath: 'polygon(100% 0, 0 0, 100% 100%)' }} />
-                          
-                          <p className="font-sans font-medium text-[10.5px] sm:text-[11px] leading-snug text-neutral-900 pr-1">
-                            Primeiro, gostaria de entender melhor quem você está prospectando. Produtor de grande, médio ou pequeno porte? E o que ele planta?
-                          </p>
-                          
-                          <div className="text-[7.5px] text-[#667781] text-right mt-0.5 font-sans">
-                            11:32
-                          </div>
-                        </motion.div>
-                      </div>
-   
-                      {/* Message 5: Usuário Audio 2 */}
-                      <div 
-                        style={{ transform: 'translateZ(26px) translateX(24px)', transformStyle: 'preserve-3d' }}
-                        className="self-end w-[85%] sm:w-[88%] max-w-[220px] sm:max-w-[245px] relative"
-                      >
-                        <motion.div 
-                          animate={{ y: [0, -3, 0] }}
-                          transition={{ duration: 5.0, repeat: Infinity, ease: "easeInOut", delay: 2.0 }}
-                          className="bg-[#d9fdd3] text-neutral-850 p-1.5 px-2 rounded-2xl rounded-tr-none shadow-[0_18px_32px_rgba(37,211,102,0.18),_0_6px_12px_rgba(0,0,0,0.12)] border border-[#c1fca9] text-left relative"
-                        >
-                          {/* pointy right tail */}
-                          <div className="absolute top-0 right-[-6px] w-3 h-3 bg-[#d9fdd3] pointer-events-none" style={{ clipPath: 'polygon(0 0, 100% 0, 0 100%)' }} />
-                          
-                          <div className="flex items-center gap-1.5">
-                            {/* Avatar wrapper */}
-                            <div className="relative shrink-0">
-                              <div 
-                                className="w-7 h-7 rounded-full bg-neutral-200/80 border border-white/25 shadow-sm leading-none bg-cover" 
-                                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop')" }} 
-                              />
-                              <div className="absolute right-[-2px] bottom-[-2px] w-3 h-3 bg-emerald-500 rounded-full flex items-center justify-center border border-white shadow-xs">
-                                <Mic className="w-1.5 h-1.5 text-white active-pulse" />
-                              </div>
-                            </div>
-   
-                            {/* Audio Player details */}
-                            <div className="flex-1 flex flex-col justify-between">
-                              <div className="flex items-center gap-1">
-                                {/* Play button */}
-                                <div className="w-5 h-5 rounded-full bg-neutral-800/5 hover:bg-neutral-800/10 flex items-center justify-center cursor-context-menu">
-                                  <Play className="w-2 h-2 text-neutral-700 fill-neutral-700 ml-0.5" />
-                                </div>
-                                
-                                {/* Waves */}
-                                <div className="flex-1 flex items-center justify-between h-4 px-0.5 pt-1 select-none">
-                                  {[4, 7, 12, 18, 15, 10, 6, 8, 12, 19, 16, 11, 8, 5, 9, 14, 17, 13, 8, 10, 15, 20, 17, 12, 8, 6, 10, 14, 18, 14, 10, 7, 11, 8, 5, 9, 6, 4].map((h, i) => (
-                                    <div 
-                                      key={i} 
-                                      className="w-[2px] rounded-full"
-                                      style={{ 
-                                        height: `${h * 0.6}px`,
-                                        backgroundColor: i < 25 ? '#34b7f1' : '#a1daaa' 
-                                      }} 
-                                    />
-                                  ))}
-                                </div>
-                              </div>
-                              
-                              {/* Time and checks */}
-                              <div className="flex justify-between items-center mt-0.5 text-[8px] text-[#667781] leading-none select-none">
-                                <span className="font-sans font-medium flex items-center gap-0.5">
-                                  <span>0:42</span>
-                                  <span className="text-[6px]">⚡ 1.5x</span>
-                                </span>
-                                <div className="flex items-center gap-0.5">
-                                  <span>11:33</span>
-                                  <CheckCheck className="w-2.5 h-2.5 text-[#34b7f1]" />
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </motion.div>
-                      </div>
-                    </div>
-
-                 </div>
-
-                 {/* Simulated Ambient Glow under the 3D element */}
-                 <div className="absolute -bottom-10 w-[240px] sm:w-[280px] h-6 bg-[#00a83e]/15 blur-2xl rounded-full z-0 pointer-events-none" />
-
-               </div>
-
-             </div>
+            {/* Right Column: Integrated Platform & WhatsApp Mockup (Desktop) */}
+            <div className="hidden lg:flex lg:col-span-6 xl:col-span-7 flex-col justify-center items-center relative">
+              <div className="relative w-full max-w-[600px] lg:max-w-none flex items-center justify-center select-none pointer-events-none">
+                <img
+                  src="/Cerutti_Mockup_Transparente_Verificado.png"
+                  alt="Agente Cerutti no WhatsApp integrado ao Dashboard, CRM inteligente, Agenda automatizada e Gestão de carteira"
+                  className="relative z-10 w-full h-auto object-contain"
+                  loading="eager"
+                  decoding="async"
+                />
+                {/* Subtle ambient glow below the mockup */}
+                <div className="absolute -bottom-3 w-[72%] h-6 bg-[#00a83e]/12 blur-2xl rounded-full z-0 pointer-events-none" />
+              </div>
+            </div>
 
           </div>
         </div>
@@ -598,7 +182,7 @@ export default function App() {
 
 
           {/* Heading with exquisite branding alignment */}
-          <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20">
+          <div className="text-center max-w-4xl mx-auto mb-14 sm:mb-16">
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -606,22 +190,31 @@ export default function App() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="text-3xl sm:text-4xl lg:text-[44px] font-sans font-black text-[#0b1a30] tracking-tighter leading-[1.08] uppercase"
             >
-              QUEM DEVE TER O CERUTI <br className="hidden sm:inline" />
-              COMO TREINADOR?
+              PARA QUEM É O CERUTI?
             </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="mt-4 text-lg sm:text-xl font-sans font-extrabold text-[#0b1a30]/90 tracking-tight leading-snug max-w-2xl mx-auto"
+            >
+              Para quem vende. Para quem lidera. Para quem quer{' '}
+              <span className="text-[#00a83e]">crescer no agro.</span>
+            </motion.p>
           </div>
 
-          {/* Beautiful 6-card grid with high architecture precision */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
+          {/* 2-card grid preserving the electric-border architecture */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto items-stretch">
             
-            {/* Card 1: VENDEDORES */}
+            {/* Card 01: PROFISSIONAIS DE VENDAS */}
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              whileHover={{ scale: 1.03 }}
-              className="electric-border-card rounded-[32px] min-h-[260px] shadow-[0_12px_45px_rgba(11,26,48,0.02)] hover:shadow-[0_24px_55px_rgba(11,26,48,0.07)] transition-all duration-300 group relative overflow-visible"
+              whileHover={{ scale: 1.02 }}
+              className="electric-border-card rounded-[32px] h-full shadow-[0_12px_45px_rgba(11,26,48,0.02)] hover:shadow-[0_24px_55px_rgba(11,26,48,0.07)] transition-all duration-300 group relative overflow-visible"
             >
               <div className="electric-border-glow" />
               <div className="electric-border-inner" />
@@ -629,119 +222,41 @@ export default function App() {
               <motion.div 
                 animate={{ y: [0, -6, 0] }}
                 transition={{ repeat: Infinity, duration: 6, ease: "easeInOut", delay: 0 }}
-                className="relative z-10 w-full h-full p-8 sm:p-10 flex flex-col items-center justify-center text-center"
+                className="relative z-10 w-full h-full p-8 sm:p-10 flex flex-col items-start text-left"
               >
                 {/* Icon Container */}
-                <div className="w-20 h-20 rounded-full bg-[#ecf3ff] flex items-center justify-center transition-all duration-300 group-hover:scale-105">
-                  <User className="w-9 h-9 text-[#0070f3]" />
+                <div className="w-16 h-16 rounded-full bg-[#ecf3ff] flex items-center justify-center transition-all duration-300 group-hover:scale-105 shrink-0">
+                  <User className="w-8 h-8 text-[#0070f3]" />
                 </div>
                 {/* Horizontal blue line divider */}
-                <div className="w-12 h-1 bg-[#0070f3] rounded-full mt-5 transition-all duration-300 group-hover:w-16" />
+                <div className="w-12 h-1 bg-[#0070f3] rounded-full mt-5 transition-all duration-300 group-hover:w-16 shrink-0" />
                 
-                <h3 className="text-[#0b1a30] font-sans font-black text-xl lg:text-2xl tracking-tight leading-tight uppercase mt-7">
-                  VENDEDORES
+                <h3 className="text-[#0b1a30] font-sans font-black text-xl lg:text-2xl tracking-tight leading-tight mt-6">
+                  Profissionais de vendas
                 </h3>
+
+                <p className="text-[#3A4338]/90 font-sans font-medium text-sm sm:text-base leading-relaxed mt-3.5">
+                  Desenvolva suas habilidades comerciais, supere objeções e automatize a gestão da sua carteira de clientes.
+                </p>
+
+                <div className="mt-auto pt-6 w-full">
+                  <div className="pt-4 border-t border-neutral-100">
+                    <p className="text-xs sm:text-[13px] font-semibold text-neutral-500 leading-relaxed">
+                      Vendedores, representantes comerciais, promotores de vendas e assistentes técnicos comerciais.
+                    </p>
+                  </div>
+                </div>
               </motion.div>
             </motion.div>
 
-            {/* Card 2: SUPERVISORES */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              whileHover={{ scale: 1.03 }}
-              className="electric-border-card rounded-[32px] min-h-[260px] shadow-[0_12px_45px_rgba(11,26,48,0.02)] hover:shadow-[0_24px_55px_rgba(11,26,48,0.07)] transition-all duration-300 group relative overflow-visible"
-            >
-              <div className="electric-border-glow" />
-              <div className="electric-border-inner" />
-
-              <motion.div 
-                animate={{ y: [0, -6, 0] }}
-                transition={{ repeat: Infinity, duration: 6.5, ease: "easeInOut", delay: 0.5 }}
-                className="relative z-10 w-full h-full p-8 sm:p-10 flex flex-col items-center justify-center text-center"
-              >
-                {/* Icon Container */}
-                <div className="w-20 h-20 rounded-full bg-[#ecf3ff] flex items-center justify-center transition-all duration-300 group-hover:scale-105">
-                  <ClipboardList className="w-9 h-9 text-[#0070f3]" />
-                </div>
-                {/* Horizontal blue line divider */}
-                <div className="w-12 h-1 bg-[#0070f3] rounded-full mt-5 transition-all duration-300 group-hover:w-16" />
-                
-                <h3 className="text-[#0b1a30] font-sans font-black text-xl lg:text-2xl tracking-tight leading-tight uppercase mt-7">
-                  SUPERVISORES
-                </h3>
-              </motion.div>
-            </motion.div>
-
-            {/* Card 3: REPRESENTANTES COMERCIAIS */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              whileHover={{ scale: 1.03 }}
-              className="electric-border-card rounded-[32px] min-h-[260px] shadow-[0_12px_45px_rgba(11,26,48,0.02)] hover:shadow-[0_24px_55px_rgba(11,26,48,0.07)] transition-all duration-300 group relative overflow-visible"
-            >
-              <div className="electric-border-glow" />
-              <div className="electric-border-inner" />
-
-              <motion.div 
-                animate={{ y: [0, -6, 0] }}
-                transition={{ repeat: Infinity, duration: 7, ease: "easeInOut", delay: 1.0 }}
-                className="relative z-10 w-full h-full p-8 sm:p-10 flex flex-col items-center justify-center text-center"
-              >
-                {/* Icon Container */}
-                <div className="w-20 h-20 rounded-full bg-[#ecf3ff] flex items-center justify-center transition-all duration-300 group-hover:scale-105">
-                  <MapPin className="w-9 h-9 text-[#0070f3]" />
-                </div>
-                {/* Horizontal blue line divider */}
-                <div className="w-12 h-1 bg-[#0070f3] rounded-full mt-5 transition-all duration-300 group-hover:w-16" />
-                
-                <h3 className="text-[#0b1a30] font-sans font-black text-xl lg:text-2xl tracking-tight leading-tight uppercase mt-7">
-                  REPRESENTANTES <br /> COMERCIAIS
-                </h3>
-              </motion.div>
-            </motion.div>
-
-            {/* Card 4: PROMOTORES DE VENDAS */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              whileHover={{ scale: 1.03 }}
-              className="electric-border-card rounded-[32px] min-h-[260px] shadow-[0_12px_45px_rgba(11,26,48,0.02)] hover:shadow-[0_24px_55px_rgba(11,26,48,0.07)] transition-all duration-300 group relative overflow-visible"
-            >
-              <div className="electric-border-glow" />
-              <div className="electric-border-inner" />
-
-              <motion.div 
-                animate={{ y: [0, -6, 0] }}
-                transition={{ repeat: Infinity, duration: 6.2, ease: "easeInOut", delay: 1.5 }}
-                className="relative z-10 w-full h-full p-8 sm:p-10 flex flex-col items-center justify-center text-center"
-              >
-                {/* Icon Container */}
-                <div className="w-20 h-20 rounded-full bg-[#ecf3ff] flex items-center justify-center transition-all duration-300 group-hover:scale-105">
-                  <ShoppingBag className="w-9 h-9 text-[#0070f3]" />
-                </div>
-                {/* Horizontal blue line divider */}
-                <div className="w-12 h-1 bg-[#0070f3] rounded-full mt-5 transition-all duration-300 group-hover:w-16" />
-                
-                <h3 className="text-[#0b1a30] font-sans font-black text-xl lg:text-2xl tracking-tight leading-tight uppercase mt-7">
-                  PROMOTORES <br /> DE VENDAS
-                </h3>
-              </motion.div>
-            </motion.div>
-
-            {/* Card 5: GERENTES COMERCIAIS (SPECIAL HIGHLIGHT FROM SCREENSHOT) */}
+            {/* Card 02: EMPRESAS DO AGRO */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: false }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              whileHover={{ scale: 1.04 }}
-              className="electric-border-card rounded-[32px] min-h-[260px] shadow-[0_16px_50px_rgba(0,168,62,0.06)] hover:shadow-[0_26px_60px_rgba(0,168,62,0.12)] transition-all duration-300 group relative overflow-visible"
+              whileHover={{ scale: 1.02 }}
+              className="electric-border-card rounded-[32px] h-full shadow-[0_16px_50px_rgba(0,168,62,0.06)] hover:shadow-[0_26px_60px_rgba(0,168,62,0.12)] transition-all duration-300 group relative overflow-visible"
             >
               <div className="electric-border-glow-special" />
               <div className="electric-border-inner" />
@@ -749,51 +264,30 @@ export default function App() {
               <motion.div 
                 animate={{ y: [0, -6, 0] }}
                 transition={{ repeat: Infinity, duration: 5.8, ease: "easeInOut", delay: 0.2 }}
-                className="relative z-10 w-full h-full p-8 sm:p-10 flex flex-col items-center justify-center text-center"
+                className="relative z-10 w-full h-full p-8 sm:p-10 flex flex-col items-start text-left"
               >
                 {/* Icon Container with bright green palette */}
-                <div className="w-20 h-20 rounded-full bg-[#eafdf0] flex items-center justify-center transition-all duration-300 group-hover:scale-105 border border-[#00a83e]/25">
-                  <div className="relative">
-                    {/* Multi-user group representation matching screenshot */}
-                    <Users className="w-9 h-9 text-[#00a83e]" />
-                  </div>
+                <div className="w-16 h-16 rounded-full bg-[#eafdf0] flex items-center justify-center transition-all duration-300 group-hover:scale-105 border border-[#00a83e]/25 shrink-0">
+                  <Building2 className="w-8 h-8 text-[#00a83e]" />
                 </div>
                 {/* Horizontal GREEN line divider */}
-                <div className="w-14 h-[5px] bg-[#00a83e] rounded-full mt-5 transition-all duration-300 group-hover:w-18" />
+                <div className="w-14 h-[5px] bg-[#00a83e] rounded-full mt-5 transition-all duration-300 group-hover:w-18 shrink-0" />
                 
-                <h3 className="text-[#0b1a30] font-sans font-black text-xl lg:text-2xl tracking-tight leading-tight uppercase mt-7">
-                  GERENTES <br /> COMERCIAIS
+                <h3 className="text-[#0b1a30] font-sans font-black text-xl lg:text-2xl tracking-tight leading-tight mt-6">
+                  Empresas do agro
                 </h3>
-              </motion.div>
-            </motion.div>
 
-            {/* Card 6: ASSISTENTES TÉCNICOS COMERCIAIS */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              whileHover={{ scale: 1.03 }}
-              className="electric-border-card rounded-[32px] min-h-[260px] shadow-[0_12px_45px_rgba(11,26,48,0.02)] hover:shadow-[0_24px_55px_rgba(11,26,48,0.07)] transition-all duration-300 group relative overflow-visible"
-            >
-              <div className="electric-border-glow" />
-              <div className="electric-border-inner" />
+                <p className="text-[#3A4338]/90 font-sans font-medium text-sm sm:text-base leading-relaxed mt-3.5">
+                  Desenvolva sua equipe comercial, acompanhe indicadores e identifique oportunidades de melhoria com inteligência artificial.
+                </p>
 
-              <motion.div 
-                animate={{ y: [0, -6, 0] }}
-                transition={{ repeat: Infinity, duration: 6.8, ease: "easeInOut", delay: 0.8 }}
-                className="relative z-10 w-full h-full p-8 sm:p-10 flex flex-col items-center justify-center text-center"
-              >
-                {/* Icon Container */}
-                <div className="w-20 h-20 rounded-full bg-[#ecf3ff] flex items-center justify-center transition-all duration-300 group-hover:scale-105">
-                  <Wrench className="w-9 h-9 text-[#0070f3]" />
+                <div className="mt-auto pt-6 w-full">
+                  <div className="pt-4 border-t border-neutral-100">
+                    <p className="text-xs sm:text-[13px] font-semibold text-neutral-500 leading-relaxed">
+                      Empresários, diretores, gerentes e supervisores comerciais.
+                    </p>
+                  </div>
                 </div>
-                {/* Horizontal blue line divider */}
-                <div className="w-12 h-1 bg-[#0070f3] rounded-full mt-5 transition-all duration-300 group-hover:w-16" />
-                
-                <h3 className="text-[#0b1a30] font-sans font-black text-xl lg:text-2xl tracking-tight leading-tight uppercase mt-7">
-                  ASSISTENTES TÉCNICOS <br /> COMERCIAIS
-                </h3>
               </motion.div>
             </motion.div>
 
@@ -806,122 +300,6 @@ export default function App() {
         <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#00a83e]/10 via-[#0070f3]/10 to-transparent z-10 blur-[2px] opacity-85" />
       </section>
 
-      {/* SECTION: POR QUE O CERUTI (VS CHATGPT) */}
-      <section className="bg-gradient-to-b from-[#FAF9F6] via-white to-white py-24 sm:py-28 relative overflow-hidden" id="por-que-ceruti">
-        {/* Ambient background blur blobs */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-[#00a83e]/4 to-[#0070f3]/4 rounded-full blur-3xl pointer-events-none -z-10" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-
-
-          {/* Heading */}
-          <div className="text-center max-w-4xl mx-auto mb-16">
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-3xl sm:text-4xl lg:text-[40px] font-sans font-black text-[#0b1a30] tracking-tighter leading-[1.1] uppercase mb-6"
-            >
-              Se já existe ChatGPT, por que eu precisaria disso?
-            </motion.h2>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-[#3A4338]/90 font-sans font-medium text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed"
-            >
-              Porque vendedor não precisa de mais uma ferramenta. Precisa de resposta certa, no ritmo certo, do jeito certo.
-            </motion.p>
-          </div>
-
-          {/* Grid layout for comparison / statements */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {/* Statement 1 */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-white border border-neutral-200/60 p-6 sm:p-8 rounded-[24px] shadow-sm hover:shadow-md transition-all flex gap-5 items-start"
-            >
-              <div className="p-3 bg-neutral-100 text-neutral-500 rounded-2xl shrink-0 mt-1">
-                <Brain className="w-6 h-6 text-neutral-600" />
-              </div>
-              <div>
-                <h4 className="font-extrabold text-neutral-400 text-xs uppercase tracking-wider mb-2">Ponto de Partida</h4>
-                <p className="text-[#3A4338] font-bold text-sm sm:text-base leading-relaxed">
-                  IA genérica ajuda, quando se sabe de fato utilizar.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Statement 2 */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-white border border-neutral-200/60 p-6 sm:p-8 rounded-[24px] shadow-sm hover:shadow-md transition-all flex gap-5 items-start"
-            >
-              <div className="p-3 bg-rose-50 text-rose-600 rounded-2xl shrink-0 mt-1">
-                <TrendingDown className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="font-extrabold text-rose-700 text-xs uppercase tracking-wider mb-2">Desafio do Dia a Dia</h4>
-                <p className="text-[#3A4338] font-bold text-sm sm:text-base leading-relaxed">
-                  No dia a dia comercial, isso vira uso irregular, tentativa e erro e pouca escala.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Statement 3 */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="bg-[#f2fcf5] border border-[#00a83e]/20 p-6 sm:p-8 rounded-[24px] shadow-sm hover:shadow-md transition-all flex gap-5 items-start"
-            >
-              <div className="p-3 bg-[#eafdf0] text-[#00a83e] rounded-2xl shrink-0 mt-1">
-                <Layers className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="font-extrabold text-[#00a83e] text-xs uppercase tracking-wider mb-2">A Solução Ceruti</h4>
-                <p className="text-[#3A4338] font-bold text-sm sm:text-base leading-relaxed">
-                  Nós entregamos uma estrutura simples e organizada para a rotina real.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Statement 4 */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="bg-[#f0f7ff] border border-[#0070f3]/20 p-6 sm:p-8 rounded-[24px] shadow-sm hover:shadow-md transition-all flex gap-5 items-start"
-            >
-              <div className="p-3 bg-[#ecf3ff] text-[#0070f3] rounded-2xl shrink-0 mt-1">
-                <Zap className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="font-extrabold text-[#0070f3] text-xs uppercase tracking-wider mb-2">Resultado Prático</h4>
-                <p className="text-[#3A4338] font-bold text-sm sm:text-base leading-relaxed">
-                  Isso significa mais agilidade na ponta e menos sobrecarga para o gestor.
-                </p>
-              </div>
-            </motion.div>
-          </div>
-
-        </div>
-        {/* Soft elegant gradient transition divider */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#00a83e]/30 via-[#0070f3]/25 via-transparent to-transparent z-10" />
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#00a83e]/10 via-[#0070f3]/10 to-transparent z-10 blur-[2px] opacity-85" />
-      </section>
-
       {/* SECTION: COMO FUNCIONA O CERUTI CAMPO */}
       <section className="bg-gradient-to-b from-[#FAF9F6] via-white to-white py-24 relative overflow-hidden" id="como-funciona-campo">
         {/* Subtle decorative dot grid background for that professional slide feeling */}
@@ -929,108 +307,27 @@ export default function App() {
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
-          {/* Header styled exactly like the section above */}
-          <div className="text-center max-w-3xl mx-auto space-y-5 mb-20">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-black text-[#0c1f22] tracking-tight uppercase">
-              COMO FUNCIONA O CERUTI CAMPO?
-            </h2>
+          {/* Header */}
+          <div className="text-center max-w-4xl mx-auto space-y-5 mb-12 sm:mb-14">
+            <motion.h2
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="text-3xl sm:text-4xl lg:text-[44px] font-sans font-black text-[#0b1a30] tracking-tighter leading-[1.1] uppercase"
+            >
+              Você pede. <span className="text-[#00a83e]">A IA faz</span>.{' '}
+              <br className="hidden sm:inline" />
+              Tudo pelo <span className="text-[#00a83e]">WhatsApp</span>.
+            </motion.h2>
             <div className="w-16 h-1.5 bg-[#00a83e] mx-auto rounded-full"></div>
           </div>
 
-          {/* Stepped Timeline Progress Track - Interactive Horizontal on Desktop, Vertical on Mobile */}
-          <div className="relative mt-16 max-w-4xl mx-auto">
-            
-            {/* Horizontal Timeline bar (hidden on mobile) */}
-            <div className="hidden lg:block absolute top-[94px] left-[25%] right-[25%] h-[2px] bg-neutral-200/80 z-0">
-              <div className="absolute top-0 left-0 h-full w-[100%] bg-gradient-to-r from-[#00a83e] to-[#0070f3] rounded-full"></div>
-            </div>
-
-            {/* Steps Container Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 relative z-10 justify-items-center">
-              
-              {/* STEP 1: ENVIO DA PERGUNTA */}
-              <div className="flex flex-col items-center group relative w-full max-w-[280px]">
-                <div className="relative bg-white border border-neutral-200/60 rounded-[32px] p-8 text-center flex flex-col items-center shadow-[0_20px_50px_rgba(0,168,62,0.03)] hover:shadow-[0_30px_70px_rgba(0,168,62,0.07)] hover:-translate-y-1.5 transition-all duration-300 w-full min-h-[310px] justify-between border-b-[3px] border-b-[#00a83e]/80">
-                  
-                  {/* Badge centered on top boundary */}
-                  <span className="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-[#00a83e] text-white font-sans font-black w-10 h-10 rounded-full flex items-center justify-center text-base shadow-[0_4px_12px_rgba(0,168,62,0.3)] border-2 border-white">
-                    1
-                  </span>
-
-                  {/* Icon illustration: green question / speech bubble */}
-                  <div className="w-32 h-32 rounded-[24px] bg-[#eefaf2] border border-[#d2f4dc] flex items-center justify-center mt-2 group-hover:scale-105 transition-transform duration-300">
-                    <svg className="w-16 h-16 text-[#00a83e]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <rect x="15" y="25" width="70" height="46" rx="20" fill="white" stroke="#00a83e" strokeWidth="4" />
-                      <path d="M35 71L25 83V71H35Z" fill="white" stroke="#00a83e" strokeWidth="4" strokeLinejoin="round" />
-                      <path d="M50 35C46 35 44 38 44 41M50 35C54 35 56 38 56 41C56 45 50 46 50 50M50 56V57" stroke="#00a83e" strokeWidth="5.5" strokeLinecap="round" />
-                    </svg>
-                  </div>
-
-                  {/* Title and details */}
-                  <div className="mt-6 space-y-2">
-                    <h4 className="font-sans font-black text-lg text-[#0c1f22]">Envio da Pergunta</h4>
-                    <p className="text-xs text-neutral-500 font-semibold leading-relaxed px-1">
-                      Vendedor envia sua dúvida em tempo real de forma prática
-                    </p>
-                  </div>
-
-                </div>
-                {/* Horizontal flow pointer arrow for desktop */}
-                <div className="hidden lg:flex absolute top-[80px] -right-[20px] z-20 text-[#0070f3] animate-pulse">
-                  <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </div>
-
-              {/* STEP 2: RESPOSTA DIRETA DO AGENTE */}
-              <div className="flex flex-col items-center group relative w-full max-w-[280px]">
-                <div className="relative bg-white border border-neutral-200/60 rounded-[32px] p-8 text-center flex flex-col items-center shadow-[0_20px_50px_rgba(0,112,243,0.03)] hover:shadow-[0_30px_70px_rgba(0,112,243,0.07)] hover:-translate-y-1.5 transition-all duration-300 w-full min-h-[310px] justify-between border-b-[3px] border-b-[#0070f3]/80">
-                  
-                  {/* Badge centered on top boundary */}
-                  <span className="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-[#0070f3] text-white font-sans font-black w-10 h-10 rounded-full flex items-center justify-center text-base shadow-[0_4px_12px_rgba(0,112,243,0.3)] border-2 border-white">
-                    2
-                  </span>
-
-                  {/* Icon illustration: blue direct message/lightning agent answer */}
-                  <div className="w-32 h-32 rounded-[24px] bg-[#f0f7ff] border border-[#d1e6ff] flex items-center justify-center mt-2 group-hover:scale-105 transition-transform duration-300">
-                    <svg className="w-16 h-16 text-[#0070f3]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <rect x="15" y="25" width="70" height="46" rx="20" fill="white" stroke="#0070f3" strokeWidth="4" />
-                      <path d="M65 71L75 83V71H65Z" fill="white" stroke="#0070f3" strokeWidth="4" strokeLinejoin="round" />
-                      <path d="M32 42H68M32 54H56" stroke="#0070f3" strokeWidth="5" strokeLinecap="round" />
-                    </svg>
-                  </div>
-
-                  {/* Title and details */}
-                  <div className="mt-6 space-y-2">
-                    <h4 className="font-sans font-black text-lg text-[#0c1f22]">Resposta do Agente</h4>
-                    <p className="text-xs text-neutral-500 font-semibold leading-relaxed px-1">
-                      O agente responde de forma imediata, direta e objetiva
-                    </p>
-                  </div>
-
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* Quick format explanation card */}
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="max-w-2xl mx-auto mt-16 bg-[#eafdf0]/60 backdrop-blur-md border border-[#cbeed4] rounded-3xl p-6 shadow-sm text-center"
-          >
-            <p className="text-[#006b27] font-sans font-black text-sm sm:text-base leading-relaxed uppercase tracking-tight">
-              Ele trabalha de forma ágil no formato: <br className="sm:hidden" />
-              <span className="text-[#00a83e] underline decoration-[2px] decoration-[#00a83e]/30">pergunta &gt; resposta &gt; pergunta &gt; resposta</span>
-            </p>
-          </motion.div>
+          {/* Interactive Smartphone -> AI -> Ceruti Platform Showcase */}
+          <ComoFuncionaShowcase />
 
           {/* CTA Button */}
-          <div className="flex justify-center mt-12 relative z-20">
+          <div className="flex justify-center mt-10 relative z-20">
             <button 
               type="button"
               onClick={() => {
@@ -1049,177 +346,295 @@ export default function App() {
         <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#00a83e]/10 via-[#0070f3]/10 to-transparent z-10 blur-[2px] opacity-85" />
       </section>
 
-      {/* SECOND FOLD: RESULTS OF THE NEW TRAINING MODEL */}
-      <section className="bg-gradient-to-b from-white via-neutral-50/20 to-neutral-50 py-20 sm:py-24 relative overflow-visible" id="resultados">
-        <div className="absolute inset-0 opacity-[0.015] pointer-events-none bg-[radial-gradient(#0070f3_1px,transparent_1px)] [background-size:24px_24px] z-0"></div>
+      {/* SECTION: POR QUE O CERUTI (VS CHATGPT) */}
+      <section className="bg-gradient-to-b from-[#FAF9F6] via-white to-white py-24 sm:py-28 relative overflow-hidden" id="por-que-ceruti">
+        {/* Ambient background blur blobs */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-[#00a83e]/4 to-[#0070f3]/4 rounded-full blur-3xl pointer-events-none -z-10" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-            <h2 className="text-3xl sm:text-[40px] font-sans font-black text-[#0c1f22] tracking-tighter uppercase leading-tight">
-              Resultados Práticos
-            </h2>
+
+          {/* Heading */}
+          <div className="text-center max-w-4xl mx-auto mb-16">
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.65, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="text-3xl sm:text-4xl lg:text-[40px] font-sans font-black text-[#0b1a30] tracking-tighter leading-[1.1] uppercase mb-5"
+            >
+              Muito além de uma IA.{' '}
+              <br className="hidden sm:inline" />
+              <span className="text-[#00a83e]">Muito além de um CRM</span>.
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className="text-[#3A4338]/90 font-sans font-medium text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed"
+            >
+              Treinamento, gestão e automação comercial em uma única plataforma.
+            </motion.p>
           </div>
 
-          {/* Scroll Stack of Cards (6 Cards) */}
-          <ScrollStack className="max-w-4xl mx-auto mt-12 mb-12" useWindowScroll={true} itemDistance={32} blurAmount={2} rotationAmount={0.5}>
-            
-            {/* Card 1: Aprendizado 24/7 */}
-            <ScrollStackItem 
-              itemClassName="relative bg-white border border-neutral-100/60 rounded-[32px] p-6 sm:p-8 md:p-12 shadow-[0_25px_50px_-12px_rgba(12,31,34,0.05)] hover:shadow-[0_35px_60px_-15px_rgba(0,168,62,0.1)] flex flex-col md:flex-row items-center gap-8 md:gap-12 transition-shadow duration-300 group"
+          {/* 4 SaaS Platform Pillar Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {/* 01 — Inteligência comercial */}
+            <motion.div 
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -4 }}
+              className="group bg-white border border-neutral-200/75 hover:border-[#00a83e]/45 p-6 sm:p-8 rounded-[24px] shadow-[0_6px_24px_-10px_rgba(11,26,48,0.06)] hover:shadow-[0_18px_38px_-12px_rgba(0,168,62,0.14)] transition-[border-color,box-shadow] duration-300 flex gap-5 items-start"
             >
-              <div 
-                translate="no"
-                className="notranslate flex flex-col items-center justify-center shrink-0 w-32 h-32 md:w-36 md:h-36 rounded-[24px] bg-[#eefaf2] border border-[#d5f6df] relative overflow-hidden shadow-inner font-sans"
-              >
-                <span className="font-sans font-black text-[#00a83e] tracking-tighter relative z-10 text-center leading-none select-none text-3xl sm:text-4xl md:text-5xl whitespace-nowrap">
-                  24/7
-                </span>
-                <div className="absolute bottom-2 right-2 opacity-15 group-hover:scale-110 transition-transform duration-300">
-                  <Clock className="w-6 h-6 sm:w-7 sm:h-7 text-[#00a83e]" />
-                </div>
+              <div className="p-3.5 bg-[#eafdf0] text-[#00a83e] border border-[#00a83e]/15 group-hover:border-[#00a83e]/35 rounded-2xl shrink-0 mt-0.5 transition-colors duration-300">
+                <Target className="w-6 h-6" />
               </div>
-              <div className="flex-1 text-center md:text-left space-y-3.5">
-                <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                  <span className="text-[10px] font-sans font-extrabold uppercase tracking-widest text-[#00a83e] bg-[#eefaf2] px-3 py-1 rounded-full border border-[#d5f6df]">
-                    Disponibilidade Total
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-sans font-black text-[#0c1f22] tracking-tight leading-tight uppercase">
-                  Aprendizado 24/7
-                </h3>
-              </div>
-            </ScrollStackItem>
-
-            {/* Card 2: Treinamento individual personalizado */}
-            <ScrollStackItem 
-              itemClassName="relative bg-[#fafcff] border border-[#e4efff] rounded-[32px] p-6 sm:p-8 md:p-12 shadow-[0_25px_50px_-12px_rgba(12,31,34,0.05)] hover:shadow-[0_35px_60px_-15px_rgba(0,112,243,0.1)] flex flex-col md:flex-row items-center gap-8 md:gap-12 transition-shadow duration-300 group"
-            >
-              <div 
-                translate="no"
-                className="notranslate flex flex-col items-center justify-center shrink-0 w-32 h-32 md:w-36 md:h-36 rounded-[24px] bg-[#f0f7ff] border border-[#d6ebff] relative overflow-hidden shadow-inner font-sans"
-              >
-                <span className="text-4xl sm:text-5xl font-sans font-black text-[#0070f3] tracking-tight relative z-10">
-                  1:1
-                </span>
-                <div className="absolute bottom-3 right-3 opacity-20 group-hover:scale-110 transition-transform duration-300">
-                  <Sparkles className="w-8 h-8 text-[#0070f3]" />
-                </div>
-              </div>
-              <div className="flex-1 text-center md:text-left space-y-3.5">
-                <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                  <span className="text-[10px] font-sans font-extrabold uppercase tracking-widest text-[#0070f3] bg-[#f0f7ff] px-3 py-1 rounded-full border border-[#d3e7ff]">
-                    Feedback Dedicado
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-sans font-black text-[#0c1f22] tracking-tight leading-tight uppercase">
-                  Treinamento individual personalizado
-                </h3>
-              </div>
-            </ScrollStackItem>
-
-            {/* Card 3: Padronização da Operação */}
-            <ScrollStackItem 
-              itemClassName="relative bg-white border border-[#e2eed4]/70 rounded-[32px] p-6 sm:p-8 md:p-12 shadow-[0_25px_50px_-12px_rgba(12,31,34,0.05)] hover:shadow-[0_35px_60px_-15px_rgba(12,31,34,0.1)] flex flex-col md:flex-row items-center gap-8 md:gap-12 transition-shadow duration-300 group"
-            >
-              <div className="flex flex-col items-center justify-center shrink-0 w-32 h-32 md:w-36 md:h-36 rounded-[24px] bg-[#eefaf2] border border-[#cbeed4] relative overflow-hidden shadow-inner font-sans">
-                <span className="text-4xl sm:text-5xl font-sans font-black text-[#00a83e] tracking-tight relative z-10">
-                  100%
-                </span>
-                <div className="absolute bottom-3 right-3 opacity-20 group-hover:scale-110 transition-transform duration-300">
-                  <ClipboardList className="w-8 h-8 text-[#00a83e]" />
-                </div>
-              </div>
-              <div className="flex-1 text-center md:text-left space-y-3.5">
-                <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                  <span className="text-[10px] font-sans font-extrabold uppercase tracking-widest text-[#00a83e] bg-[#eefaf2] px-3 py-1 rounded-full border border-[#cbeed4]">
-                    Consistência no Campo
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-sans font-black text-[#0c1f22] tracking-tight leading-tight uppercase">
-                  Padronização da operação
-                </h3>
-              </div>
-            </ScrollStackItem>
-
-            {/* Card 4: Redução de até 95% do tempo de treinamento */}
-            <ScrollStackItem 
-              itemClassName="relative bg-[#fafcff] border border-[#e4efff] rounded-[32px] p-6 sm:p-8 md:p-12 shadow-[0_25px_50px_-12px_rgba(12,31,34,0.05)] hover:shadow-[0_35px_60px_-15px_rgba(0,112,243,0.1)] flex flex-col md:flex-row items-center gap-8 md:gap-12 transition-shadow duration-300 group"
-            >
-              <div className="flex flex-col items-center justify-center shrink-0 w-32 h-32 md:w-36 md:h-36 rounded-[24px] bg-[#f0f7ff] border border-[#d6ebff] relative overflow-hidden shadow-inner font-sans">
-                <span className="text-4xl sm:text-5xl font-sans font-black text-[#0070f3] tracking-tight relative z-10">
-                  95%
-                </span>
-                <div className="absolute bottom-3 right-3 opacity-20 group-hover:scale-110 transition-transform duration-300">
-                  <TrendingUp className="w-8 h-8 text-[#0070f3]" />
-                </div>
-              </div>
-              <div className="flex-1 text-center md:text-left space-y-3.5">
-                <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                  <span className="text-[10px] font-sans font-extrabold uppercase tracking-widest text-[#0070f3] bg-[#f0f7ff] px-3 py-1 rounded-full border border-[#d3e7ff]">
-                    Eficiência Máxima
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-sans font-black text-[#0c1f22] tracking-tight leading-tight uppercase">
-                  Redução de até 95% do tempo de treinamento
-                </h3>
-              </div>
-            </ScrollStackItem>
-
-            {/* Card 5: Corte de até 80% nos erros comerciais */}
-            <ScrollStackItem 
-              itemClassName="relative bg-white border border-[#e2eed4]/70 rounded-[32px] p-6 sm:p-8 md:p-12 shadow-[0_25px_50px_-12px_rgba(12,31,34,0.05)] hover:shadow-[0_35px_60px_-15px_rgba(12,31,34,0.1)] flex flex-col md:flex-row items-center gap-8 md:gap-12 transition-shadow duration-300 group"
-            >
-              <div className="flex flex-col items-center justify-center shrink-0 w-32 h-32 md:w-36 md:h-36 rounded-[24px] bg-[#eefaf2] border border-[#cbeed4] relative overflow-hidden shadow-inner font-sans">
-                <span className="text-4xl sm:text-5xl font-sans font-black text-[#00a83e] tracking-tight relative z-10">
-                  80%
-                </span>
-                <div className="absolute bottom-3 right-3 opacity-20 group-hover:scale-110 transition-transform duration-300">
-                  <Wrench className="w-8 h-8 text-[#00a83e]" />
-                </div>
-              </div>
-              <div className="flex-1 text-center md:text-left space-y-3.5">
-                <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                  <span className="text-[10px] font-sans font-extrabold uppercase tracking-widest text-[#00a83e] bg-[#eefaf2] px-3 py-1 rounded-full border border-[#cbeed4]">
-                    Segurança de Margem
-                  </span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-sans font-black text-[#0c1f22] tracking-tight leading-tight uppercase">
-                  Corte de até 80% nos erros comerciais
-                </h3>
-              </div>
-            </ScrollStackItem>
-
-            {/* Card 6: Time mais preparado, rápido e vendendo mais! */}
-            <ScrollStackItem 
-              itemClassName="relative bg-transparent border-none rounded-[32px] shadow-[0_25px_50px_-12px_rgba(12,31,34,0.06)] hover:shadow-[0_35px_60px_-15px_rgba(0,112,243,0.15)] transition-shadow duration-300 group overflow-visible"
-            >
-              <div className="electric-border-glow-blue" />
-              <div className="absolute inset-[1.5px] rounded-[30.5px] bg-[#fafcff] z-[1] pointer-events-none" />
-
-              <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-12 p-6 sm:p-8 md:p-12 w-full h-full">
-                <div className="flex flex-col items-center justify-center shrink-0 w-32 h-32 md:w-36 md:h-36 rounded-[24px] bg-[#f0f7ff] border border-[#d6ebff] relative overflow-hidden shadow-inner font-sans">
-                  <span className="text-3xl sm:text-4xl font-sans font-extrabold text-[#0070f3] tracking-tight relative z-10 uppercase">
-                    ROI
-                  </span>
-                  <div className="absolute bottom-3 right-3 opacity-20 group-hover:scale-110 transition-transform duration-300">
-                    <Award className="w-8 h-8 text-[#0070f3]" />
-                  </div>
-                </div>
-                <div className="flex-grow text-center md:text-left space-y-3.5">
-                  <div className="flex flex-wrap justify-center md:justify-start gap-2">
-                    <span className="text-[10px] font-sans font-extrabold uppercase tracking-widest text-[#0070f3] bg-[#f0f7ff] px-3 py-1 rounded-full border border-[#d3e7ff]">
-                      Sucesso Prático
-                    </span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-sans font-black text-[#0c1f22] tracking-tight leading-tight uppercase">
-                    Time mais preparado, rápido e vendendo mais!
+              <div>
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span className="font-mono text-[11px] font-bold tracking-wider text-[#00a83e]">01</span>
+                  <h3 className="font-sans font-extrabold text-[#0b1a30] text-base sm:text-lg leading-snug">
+                    Inteligência comercial
                   </h3>
                 </div>
+                <p className="text-[#3A4338]/85 font-sans font-medium text-sm sm:text-[15px] leading-relaxed">
+                  Supere objeções e negocie com mais confiança.
+                </p>
               </div>
-            </ScrollStackItem>
+            </motion.div>
 
-          </ScrollStack>
+            {/* 02 — Automação com IA */}
+            <motion.div 
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -4 }}
+              className="group bg-white border border-neutral-200/75 hover:border-[#0070f3]/45 p-6 sm:p-8 rounded-[24px] shadow-[0_6px_24px_-10px_rgba(11,26,48,0.06)] hover:shadow-[0_18px_38px_-12px_rgba(0,112,243,0.14)] transition-[border-color,box-shadow] duration-300 flex gap-5 items-start"
+            >
+              <div className="p-3.5 bg-[#ecf3ff] text-[#0070f3] border border-[#0070f3]/15 group-hover:border-[#0070f3]/35 rounded-2xl shrink-0 mt-0.5 transition-colors duration-300">
+                <Bot className="w-6 h-6" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span className="font-mono text-[11px] font-bold tracking-wider text-[#0070f3]">02</span>
+                  <h3 className="font-sans font-extrabold text-[#0b1a30] text-base sm:text-lg leading-snug">
+                    Automação com IA
+                  </h3>
+                </div>
+                <p className="text-[#3A4338]/85 font-sans font-medium text-sm sm:text-[15px] leading-relaxed">
+                  Você dá o comando pelo WhatsApp. A IA executa.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* 03 — Gestão inteligente de carteira */}
+            <motion.div 
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -4 }}
+              className="group bg-white border border-neutral-200/75 hover:border-[#00a83e]/45 p-6 sm:p-8 rounded-[24px] shadow-[0_6px_24px_-10px_rgba(11,26,48,0.06)] hover:shadow-[0_18px_38px_-12px_rgba(0,168,62,0.14)] transition-[border-color,box-shadow] duration-300 flex gap-5 items-start"
+            >
+              <div className="p-3.5 bg-[#eafdf0] text-[#00a83e] border border-[#00a83e]/15 group-hover:border-[#00a83e]/35 rounded-2xl shrink-0 mt-0.5 transition-colors duration-300">
+                <Briefcase className="w-6 h-6" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span className="font-mono text-[11px] font-bold tracking-wider text-[#00a83e]">03</span>
+                  <h3 className="font-sans font-extrabold text-[#0b1a30] text-base sm:text-lg leading-snug">
+                    Gestão inteligente de carteira
+                  </h3>
+                </div>
+                <p className="text-[#3A4338]/85 font-sans font-medium text-sm sm:text-[15px] leading-relaxed">
+                  Gerencie clientes, oportunidades e compromissos com menos esforço.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* 04 — Inteligência gerencial */}
+            <motion.div 
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -4 }}
+              className="group bg-white border border-neutral-200/75 hover:border-[#0070f3]/45 p-6 sm:p-8 rounded-[24px] shadow-[0_6px_24px_-10px_rgba(11,26,48,0.06)] hover:shadow-[0_18px_38px_-12px_rgba(0,112,243,0.14)] transition-[border-color,box-shadow] duration-300 flex gap-5 items-start"
+            >
+              <div className="p-3.5 bg-[#ecf3ff] text-[#0070f3] border border-[#0070f3]/15 group-hover:border-[#0070f3]/35 rounded-2xl shrink-0 mt-0.5 transition-colors duration-300">
+                <BarChart3 className="w-6 h-6" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span className="font-mono text-[11px] font-bold tracking-wider text-[#0070f3]">04</span>
+                  <h3 className="font-sans font-extrabold text-[#0b1a30] text-base sm:text-lg leading-snug">
+                    Inteligência gerencial
+                  </h3>
+                </div>
+                <p className="text-[#3A4338]/85 font-sans font-medium text-sm sm:text-[15px] leading-relaxed">
+                  Identifique desafios da sua equipe e tome decisões com base em dados.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+
+        </div>
+        {/* Soft elegant gradient transition divider */}
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#00a83e]/30 via-[#0070f3]/25 via-transparent to-transparent z-10" />
+        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#00a83e]/10 via-[#0070f3]/10 to-transparent z-10 blur-[2px] opacity-85" />
+      </section>
+
+      {/* SECTION: RESULTADOS PRÁTICOS */}
+      <section className="bg-gradient-to-b from-white via-[#FAF9F6]/70 to-white py-24 sm:py-28 relative overflow-hidden" id="resultados">
+        <div className="absolute inset-0 opacity-[0.02] pointer-events-none bg-[radial-gradient(#00a83e_1px,transparent_1px)] [background-size:24px_24px] z-0" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] bg-gradient-to-tr from-[#00a83e]/4 to-[#0070f3]/4 rounded-full blur-3xl pointer-events-none -z-10" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+          {/* Heading */}
+          <div className="text-center max-w-4xl mx-auto mb-14 sm:mb-16">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="text-xs sm:text-[13px] font-sans font-bold uppercase tracking-[0.16em] text-[#00a83e] mb-3"
+            >
+              Resultados práticos
+            </motion.p>
+            <motion.h2
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.65, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              style={{ textWrap: 'balance' }}
+              className="text-3xl sm:text-4xl lg:text-[42px] font-sans font-black text-[#0b1a30] tracking-tighter leading-[1.1] uppercase"
+            >
+              Menos esforço operacional.{' '}
+              <br className="hidden sm:inline" />
+              <span className="text-[#00a83e]">Mais performance</span> comercial.
+            </motion.h2>
+          </div>
+
+          {/* 6 SaaS Value Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {[
+              {
+                number: '01',
+                title: 'Treinamento 24/7',
+                description: 'Evolua comercialmente a qualquer hora, diretamente pelo WhatsApp.',
+                icon: Clock,
+                tone: 'green' as const,
+              },
+              {
+                number: '02',
+                title: 'Negociações mais assertivas',
+                description: 'Tenha argumentos e estratégias para superar as objeções do produtor.',
+                icon: Handshake,
+                tone: 'blue' as const,
+              },
+              {
+                number: '03',
+                title: 'Gestão automatizada',
+                description: 'Atualize clientes, oportunidades e compromissos por comandos de voz ou texto.',
+                icon: Workflow,
+                tone: 'green' as const,
+              },
+              {
+                number: '04',
+                title: 'Mais produtividade',
+                description: 'Menos tarefas manuais. Mais tempo para vender.',
+                icon: Zap,
+                tone: 'blue' as const,
+              },
+              {
+                number: '05',
+                title: 'Inteligência gerencial',
+                description: 'Identifique dificuldades, acompanhe indicadores e desenvolva sua equipe.',
+                icon: LineChart,
+                tone: 'green' as const,
+              },
+              {
+                number: '06',
+                title: 'Maior potencial de vendas',
+                description: 'Transforme conhecimento, organização e inteligência em oportunidades de negócio.',
+                icon: TrendingUp,
+                tone: 'blue' as const,
+              },
+            ].map((item, idx) => {
+              const Icon = item.icon;
+              const isGreen = item.tone === 'green';
+
+              return (
+                <motion.article
+                  key={item.number}
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{
+                    y: -5,
+                    transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] },
+                  }}
+                  className={`group relative bg-white rounded-[24px] p-7 sm:p-8 border border-neutral-200/80 shadow-[0_8px_24px_-12px_rgba(11,26,48,0.06)] transition-[border-color,box-shadow] duration-200 flex flex-col justify-between overflow-hidden ${
+                    isGreen
+                      ? 'hover:border-[#00a83e]/55 hover:shadow-[0_20px_42px_-14px_rgba(0,168,62,0.16),0_0_0_1px_rgba(0,168,62,0.18)]'
+                      : 'hover:border-[#0070f3]/50 hover:shadow-[0_20px_42px_-14px_rgba(0,112,243,0.15),0_0_0_1px_rgba(0,112,243,0.16)]'
+                  }`}
+                >
+                  {/* Subtle top border illumination on hover */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent ${
+                      isGreen ? 'via-[#00a83e]/65' : 'via-[#0070f3]/60'
+                    } to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200`}
+                  />
+
+                  {/* Subtle corner ambient glow on hover */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -top-12 -right-12 w-32 h-32 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
+                      isGreen ? 'bg-[#00a83e]/10' : 'bg-[#0070f3]/10'
+                    }`}
+                  />
+
+                  <div className="relative z-10">
+                    {/* Icon + Editorial Number Row */}
+                    <div className="flex items-center justify-between mb-6">
+                      <div
+                        className={`w-12 h-12 rounded-2xl border flex items-center justify-center transition-colors duration-200 ${
+                          isGreen
+                            ? 'bg-[#eafdf0] text-[#00a83e] border-[#00a83e]/15 group-hover:border-[#00a83e]/40'
+                            : 'bg-[#ecf3ff] text-[#0070f3] border-[#0070f3]/15 group-hover:border-[#0070f3]/40'
+                        }`}
+                      >
+                        <Icon className="w-[22px] h-[22px]" strokeWidth={1.9} />
+                      </div>
+                      <span
+                        className={`font-mono text-xs font-bold tracking-wider tabular-nums transition-colors duration-200 ${
+                          isGreen
+                            ? 'text-neutral-400 group-hover:text-[#00a83e]'
+                            : 'text-neutral-400 group-hover:text-[#0070f3]'
+                        }`}
+                      >
+                        {item.number}
+                      </span>
+                    </div>
+
+                    {/* Title & Description */}
+                    <h3 className="font-sans font-extrabold text-[#0b1a30] text-lg sm:text-[19px] leading-snug tracking-tight mb-2.5">
+                      {item.title}
+                    </h3>
+                    <p className="font-sans font-medium text-[#3A4338]/85 text-sm sm:text-[15px] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
 
         </div>
         {/* Soft elegant gradient transition divider */}
@@ -1340,10 +755,40 @@ export default function App() {
           </div>
 
           {/* SINGLE PRICING CARD */}
-          <div className="max-w-3xl mx-auto bg-white border-[3px] border-[#00a83e] rounded-[32px] p-6 sm:p-10 flex flex-col relative w-full pt-12 shadow-[0_20px_60px_rgba(0,168,62,0.08)]">
-            {/* Floating Badge */}
-            <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#eafdf0] border-[3px] border-[#00a83e] text-[#00a83e] w-14 h-14 rounded-2xl flex items-center justify-center shadow-md">
-              <Users className="w-7 h-7" />
+          <div className="max-w-3xl mx-auto bg-white border-[3px] border-[#00a83e] rounded-[32px] p-6 sm:p-10 flex flex-col relative w-full pt-12 sm:pt-14 shadow-[0_20px_60px_rgba(0,168,62,0.08)]">
+            {/* Floating Audience Selector */}
+            <div
+              role="tablist"
+              aria-label="Tipo de assinatura"
+              className="absolute -top-6 left-1/2 -translate-x-1/2 z-20 inline-flex items-center p-1 sm:p-1.5 bg-white border-[2.5px] border-[#00a83e] rounded-2xl shadow-md max-w-[calc(100vw-2.5rem)]"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={planAudience === 'professionals'}
+                onClick={() => setPlanAudience('professionals')}
+                className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-black text-[10px] sm:text-xs tracking-wider uppercase whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
+                  planAudience === 'professionals'
+                    ? 'bg-[#00a83e] text-white shadow-sm'
+                    : 'text-[#0b1a30]/75 hover:text-[#0b1a30] hover:bg-neutral-50'
+                }`}
+              >
+                PARA PROFISSIONAIS
+              </button>
+              <span aria-hidden="true" className="h-5 w-px bg-neutral-200 mx-1 shrink-0" />
+              <button
+                type="button"
+                role="tab"
+                aria-selected={planAudience === 'companies'}
+                onClick={() => setPlanAudience('companies')}
+                className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-black text-[10px] sm:text-xs tracking-wider uppercase whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
+                  planAudience === 'companies'
+                    ? 'bg-[#00a83e] text-white shadow-sm'
+                    : 'text-[#0b1a30]/75 hover:text-[#0b1a30] hover:bg-neutral-50'
+                }`}
+              >
+                PARA EMPRESAS
+              </button>
             </div>
             
             <h3 className="text-center font-black text-2xl text-[#00a83e] uppercase tracking-tighter mb-2">
@@ -1428,13 +873,26 @@ export default function App() {
           </div>
           
           <div className="flex flex-col items-center justify-center mt-12 pb-8 gap-4">
-            <button 
-              onClick={() => navigate('/checkout?agent=campo')}
-              className="inline-flex items-center gap-3 bg-gradient-to-r from-[#004d1a] via-[#00a83e] to-[#00c853] hover:from-[#006020] hover:via-[#00b944] hover:to-[#05d95b] text-white px-8 sm:px-10 py-4 sm:py-4.5 rounded-2xl font-black text-sm sm:text-[15px] tracking-widest uppercase transition-all shadow-lg shadow-emerald-950/25 hover:shadow-emerald-600/35 hover:-translate-y-1 active:scale-[0.99] border-b-[3px] border-[#003813] cursor-pointer"
-            >
-              <Rocket className="w-6 h-6" />
-              ASSINAR AGORA
-            </button>
+            {planAudience === 'professionals' ? (
+              <button 
+                type="button"
+                onClick={() => navigate('/checkout?agent=campo')}
+                className="inline-flex items-center gap-3 bg-gradient-to-r from-[#004d1a] via-[#00a83e] to-[#00c853] hover:from-[#006020] hover:via-[#00b944] hover:to-[#05d95b] text-white px-8 sm:px-10 py-4 sm:py-4.5 rounded-2xl font-black text-sm sm:text-[15px] tracking-widest uppercase transition-all shadow-lg shadow-emerald-950/25 hover:shadow-emerald-600/35 hover:-translate-y-1 active:scale-[0.99] border-b-[3px] border-[#003813] cursor-pointer whitespace-nowrap"
+              >
+                <Rocket className="w-6 h-6" />
+                ASSINAR AGORA
+              </button>
+            ) : (
+              <a
+                href={`https://wa.me/${WHATSAPP_SUPPORT_NUMBER}?text=${encodeURIComponent('Olá! Gostaria de agendar uma demonstração do Ceruti para a minha empresa.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 bg-gradient-to-r from-[#004d1a] via-[#00a83e] to-[#00c853] hover:from-[#006020] hover:via-[#00b944] hover:to-[#05d95b] text-white px-8 sm:px-10 py-4 sm:py-4.5 rounded-2xl font-black text-sm sm:text-[15px] tracking-widest uppercase transition-all shadow-lg shadow-emerald-950/25 hover:shadow-emerald-600/35 hover:-translate-y-1 active:scale-[0.99] border-b-[3px] border-[#003813] cursor-pointer whitespace-nowrap"
+              >
+                <CalendarDays className="w-6 h-6" />
+                AGENDAR DEMONSTRAÇÃO
+              </a>
+            )}
 
             {/* Certificação de Segurança */}
             <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6 px-5 py-2.5 bg-white border border-neutral-200/60 rounded-2xl shadow-sm text-neutral-700 max-w-lg mt-2">
