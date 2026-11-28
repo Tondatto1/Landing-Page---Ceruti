@@ -32,7 +32,7 @@ import { MagicBento } from './components/MagicBento';
 import { VideoEmbed } from './components/VideoEmbed';
 import { FAQ } from './components/FAQ';
 import AnimatedList from './components/AnimatedList';
-import { WhatsAppWidget, WHATSAPP_SUPPORT_NUMBER } from './components/WhatsAppWidget';
+import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { ComoFuncionaShowcase } from './components/ComoFuncionaShowcase';
 
 export default function App() {
@@ -884,7 +884,7 @@ export default function App() {
               </button>
             ) : (
               <a
-                href={`https://wa.me/${WHATSAPP_SUPPORT_NUMBER}?text=${encodeURIComponent('Olá! Gostaria de agendar uma demonstração do Ceruti para a minha empresa.')}`}
+                href={`https://wa.me/5567981246558?text=${encodeURIComponent('Olá! Gostaria de agendar uma demonstração do Ceruti para a minha empresa. Qual data e horário tem disponível?')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 bg-gradient-to-r from-[#004d1a] via-[#00a83e] to-[#00c853] hover:from-[#006020] hover:via-[#00b944] hover:to-[#05d95b] text-white px-8 sm:px-10 py-4 sm:py-4.5 rounded-2xl font-black text-sm sm:text-[15px] tracking-widest uppercase transition-all shadow-lg shadow-emerald-950/25 hover:shadow-emerald-600/35 hover:-translate-y-1 active:scale-[0.99] border-b-[3px] border-[#003813] cursor-pointer whitespace-nowrap"
