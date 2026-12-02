@@ -92,6 +92,8 @@ export const FAQ = () => {
                 }`}
               >
                 <button
+                  type="button"
+                  aria-expanded={isOpen}
                   onClick={() => toggleOpen(index)}
                   className="w-full flex items-center justify-between p-5 sm:p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0070f3] focus-visible:ring-offset-2"
                 >

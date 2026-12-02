@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { 
   MessageCircle, 
   TrendingUp, 
@@ -25,19 +25,31 @@ import {
   LineChart
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Aurora } from './components/Aurora';
-import { MagicBento } from './components/MagicBento';
 
 import { VideoEmbed } from './components/VideoEmbed';
 import { FAQ } from './components/FAQ';
-import AnimatedList from './components/AnimatedList';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { ComoFuncionaShowcase } from './components/ComoFuncionaShowcase';
+import { getSchedulingUrlForRef, resolveActivePartnerRef } from './lib/partnerTracking';
 
 export default function App() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [planAudience, setPlanAudience] = useState<'professionals' | 'companies'>('professionals');
+  const [activeRef, setActiveRef] = useState<string>(() =>
+    resolveActivePartnerRef(location.search),
+  );
+
+  useEffect(() => {
+    setActiveRef(resolveActivePartnerRef(location.search));
+  }, [location.search]);
+
+  const schedulingUrl = useMemo(
+    () => getSchedulingUrlForRef(activeRef),
+    [activeRef],
+  );
 
   return (
     <div className="bg-agro-deep text-gray-100 min-h-screen font-sans selection:bg-agro-green selection:text-agro-deep theme-natural-tones w-full overflow-x-clip relative" id="top_container">
@@ -884,7 +896,7 @@ export default function App() {
               </button>
             ) : (
               <a
-                href={`https://wa.me/5567981246558?text=${encodeURIComponent('Olá! Gostaria de agendar uma demonstração do Ceruti para a minha empresa. Qual data e horário tem disponível?')}`}
+                href={schedulingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 bg-gradient-to-r from-[#004d1a] via-[#00a83e] to-[#00c853] hover:from-[#006020] hover:via-[#00b944] hover:to-[#05d95b] text-white px-8 sm:px-10 py-4 sm:py-4.5 rounded-2xl font-black text-sm sm:text-[15px] tracking-widest uppercase transition-all shadow-lg shadow-emerald-950/25 hover:shadow-emerald-600/35 hover:-translate-y-1 active:scale-[0.99] border-b-[3px] border-[#003813] cursor-pointer whitespace-nowrap"

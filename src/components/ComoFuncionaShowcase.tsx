@@ -519,17 +519,14 @@ export function ComoFuncionaShowcase() {
                           Qualificação
                         </div>
                         {phase !== 'updated' ? (
-                          <motion.div
-                            layoutId="opp-card"
-                            className="p-2.5 rounded-lg bg-white border border-neutral-200 shadow-xs"
-                          >
+                          <div className="p-2.5 rounded-lg bg-white border border-neutral-200 shadow-xs">
                             <div className="text-xs font-bold text-[#0b1a30]">
                               Fazenda Boa Vista
                             </div>
                             <div className="text-[10px] text-neutral-500 mt-0.5">
                               Proposta safra verão
                             </div>
-                          </motion.div>
+                          </div>
                         ) : (
                           <div className="p-2.5 rounded-lg border border-dashed border-neutral-200 text-[10px] text-neutral-400 text-center">
                             Movido para Negociação
