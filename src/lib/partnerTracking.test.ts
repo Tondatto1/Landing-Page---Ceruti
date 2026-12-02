@@ -30,11 +30,11 @@ describe('partnerTracking', () => {
     expect(getSchedulingUrlForRef('  lp_NÉRIA  ')).toBe(PARTNER_SCHEDULING_LINKS.neria);
   });
 
-  it('returns Tauane calendar link when ref is exactly or ends with "tauane"', () => {
-    expect(getSchedulingUrlForRef('tauane')).toBe(PARTNER_SCHEDULING_LINKS.tauane);
-    expect(getSchedulingUrlForRef('Tauane')).toBe(PARTNER_SCHEDULING_LINKS.tauane);
-    expect(getSchedulingUrlForRef('agro_tauane')).toBe(PARTNER_SCHEDULING_LINKS.tauane);
-    expect(getSchedulingUrlForRef('  parceira-TAUANE ')).toBe(PARTNER_SCHEDULING_LINKS.tauane);
+  it('returns Tauani calendar link when ref is exactly or ends with "tauani"', () => {
+    expect(getSchedulingUrlForRef('tauani')).toBe(PARTNER_SCHEDULING_LINKS.tauani);
+    expect(getSchedulingUrlForRef('Tauani')).toBe(PARTNER_SCHEDULING_LINKS.tauani);
+    expect(getSchedulingUrlForRef('agro_tauani')).toBe(PARTNER_SCHEDULING_LINKS.tauani);
+    expect(getSchedulingUrlForRef('  parceira-TAUANI ')).toBe(PARTNER_SCHEDULING_LINKS.tauani);
   });
 
   it('falls back to default WhatsApp scheduling URL when ref is absent or unknown', () => {
@@ -60,9 +60,9 @@ describe('partnerTracking', () => {
   it('overrides stored ref when a new ?ref= parameter arrives and clears on empty ?ref=', () => {
     const storage = createMemoryStorage({ [PARTNER_REF_STORAGE_KEY]: 'neria' });
 
-    const switched = resolveActivePartnerRef('?utm_source=ig&ref=campanha-tauane', storage);
-    expect(switched).toBe('campanha-tauane');
-    expect(getSchedulingUrlForRef(switched)).toBe(PARTNER_SCHEDULING_LINKS.tauane);
+    const switched = resolveActivePartnerRef('?utm_source=ig&ref=campanha-tauani', storage);
+    expect(switched).toBe('campanha-tauani');
+    expect(getSchedulingUrlForRef(switched)).toBe(PARTNER_SCHEDULING_LINKS.tauani);
 
     const cleared = resolveActivePartnerRef('?ref=', storage);
     expect(cleared).toBe('');

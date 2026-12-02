@@ -2,7 +2,7 @@ export const PARTNER_REF_STORAGE_KEY = 'ceruti_partner_ref';
 
 export const PARTNER_SCHEDULING_LINKS = {
   neria: 'https://calendar.app.google/WZHTrytLQQ4dzkFN9',
-  tauane: 'https://calendar.app.google/BNBLVWbxPkHoQCZF7',
+  tauani: 'https://calendar.app.google/BNBLVWbxPkHoQCZF7',
 } as const;
 
 export const DEFAULT_SCHEDULING_URL = `https://wa.me/5567981246558?text=${encodeURIComponent(
@@ -67,8 +67,8 @@ export function getSchedulingUrlForRef(refValue: string | null | undefined): str
     return PARTNER_SCHEDULING_LINKS.neria;
   }
 
-  if (normalized.endsWith('tauane')) {
-    return PARTNER_SCHEDULING_LINKS.tauane;
+  if (normalized.endsWith('tauani')) {
+    return PARTNER_SCHEDULING_LINKS.tauani;
   }
 
   return DEFAULT_SCHEDULING_URL;
